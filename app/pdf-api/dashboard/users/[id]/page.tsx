@@ -4,7 +4,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { createClient } from "@supabase/supabase-js";
-import { ArrowLeft, Mail, KeyRound, ShieldCheck, Ban, RotateCcw, Gift } from "lucide-react";
+import { ArrowLeft, Mail, KeyRound, ShieldCheck, Ban, RotateCcw, Gift, Download } from "lucide-react";
 
 type Detail = {
   profile: {
@@ -37,6 +37,7 @@ export default function AdminUserDetail() {
   const [newPw, setNewPw] = useState("");
   const [grantPlan, setGrantPlan] = useState("starter");
   const [grantDays, setGrantDays] = useState(30);
+  const [dlReceipt, setDlReceipt] = useState<number | null>(null);
 
   const headers = useCallback(async () => {
     const { data: { session } } = await supabase.auth.getSession();
@@ -54,6 +55,19 @@ export default function AdminUserDetail() {
     load();
     fetch("/api/v1/plans").then((r) => r.json()).then((j) => setPlans(j.plans ?? [])).catch(() => {});
   }, [load]);
+
+  const downloadAdminReceipt = async (paymentId: number, receiptNo: string | null) => {
+    setDlReceipt(paymentId);
+    try {
+      const h = await headers();
+      const res = await fetch(`/api/v1/admin/receipt?id=${paymentId}`, { headers: h });
+      if (!res.ok) { alert("Could not download receipt. Please try again."); return; }
+      const url = URL.createObjectURL(await res.blob());
+      const a = document.createElement("a");
+      a.href = url; a.download = `${receiptNo ?? paymentId}.pdf`; a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 5000);
+    } finally { setDlReceipt(null); }
+  };
 
   const act = async (action: string, extra: Record<string, unknown> = {}, confirmText?: string) => {
     if (confirmText && !confirm(confirmText)) return;
@@ -146,12 +160,12 @@ export default function AdminUserDetail() {
         {d.payments.length === 0 ? <p className="ud-muted">No payments.</p> : (
           <div style={{ overflowX: "auto" }}>
             <table className="ud-table">
-              <thead><tr><th>Date</th><th>Receipt</th><th>Plan</th><th>Amount</th><th>Status</th><th>Payment ID</th></tr></thead>
+              <thead><tr><th>Date</th><th>Receipt</th><th>Plan</th><th>Amount</th><th>Status</th><th>Payment ID</th><th /></tr></thead>
               <tbody>{d.payments.map((x) => (
                 <tr key={x.id}>
                   <td>{dt(x.paid_at ?? x.created_at)}</td><td>{x.receipt_no ?? "—"}</td>
                   <td style={{ textTransform: "capitalize" }}>{x.plan_id} · {x.cycle}{x.rzp_subscription_id ? " · auto" : ""}</td>
-                  <td>{inr(x.amount)}</td><td>{x.status}</td><td className="ud-mono">{x.payment_id ?? "—"}</td>
+                  <td>{inr(x.amount)}</td><td>{x.status}</td><td className="ud-mono">{x.payment_id ?? "—"}</td><td style={{ textAlign: "right" }}>{x.status === "paid" && (<button className="pdfapi-btn pdfapi-btn-secondary" style={{ padding: "4px 10px", fontSize: 12, display: "inline-flex", gap: 5, alignItems: "center" }} disabled={dlReceipt === x.id} onClick={() => downloadAdminReceipt(x.id, x.receipt_no)}><Download size={12} /> {dlReceipt === x.id ? "…" : "Invoice"}</button>)}</td>
                 </tr>
               ))}</tbody>
             </table>

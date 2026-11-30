@@ -300,7 +300,7 @@ export default function BillingPage() {
                     <td style={{ textAlign: "right" }}>{inr(x.amount)}</td>
                     <td style={{ textAlign: "right" }}>
                       <button className="pdfapi-btn pdfapi-btn-secondary bill-pdf" disabled={downloading === x.id} onClick={() => downloadReceipt(x.id, x.receipt_no)}>
-                        <Download size={13} /> {downloading === x.id ? "…" : "PDF"}
+                        <Download size={13} /> {downloading === x.id ? "Downloading…" : "Download Invoice"}
                       </button>
                     </td>
                   </tr>
