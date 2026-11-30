@@ -3,7 +3,6 @@
  * Admin-only: download a receipt for any user's payment.
  */
 import { NextRequest, NextResponse } from "next/server";
-import { getSessionUser } from "@/lib/pdf-api/session";
 import { supabaseAdmin } from "@/lib/supabase-admin";
 import { generatePdf } from "@/lib/pdf-api/pdf-engine";
 import { siteConfig } from "@/lib/seo/config";
@@ -20,11 +19,9 @@ const inr = (paise: number) =>
 const day = (d: string | Date) =>
   new Date(d).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Kolkata" });
 
-export async function GET(req: NextRequest) {
-  const user = await getSessionUser(req);
-  if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  const adminErr = await requireAdmin(user.email ?? "");
-  if (adminErr) return adminErr;
+export async function GET(req: NextRequest): Promise<Response> {
+  const admin = await requireAdmin(req);
+  if (!admin) return NextResponse.json({ error: "Forbidden" }, { status: 403 });
 
   const db = supabaseAdmin();
   if (!db) return NextResponse.json({ error: "DB unavailable" }, { status: 500 });
@@ -46,9 +43,8 @@ export async function GET(req: NextRequest) {
     .eq("id", p.user_id)
     .single();
 
-  // Get user email from auth
-  const { data: authUser } = await db.auth.admin.getUserById(p.user_id);
-  const userEmail = authUser?.user?.email ?? "";
+  const { data: authData } = await db.auth.admin.getUserById(p.user_id);
+  const userEmail = authData?.user?.email ?? "";
 
   const plan = (p.pdfapi_plans as unknown) as { name?: string; credits?: number } | null;
   const start = new Date(p.paid_at ?? Date.now());
