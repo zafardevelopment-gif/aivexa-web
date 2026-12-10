@@ -5,7 +5,7 @@
  */
 
 export const UNSCROLL_PACKAGE = "com.aivexallp.unscroll";
-export const UNSCROLL_ON_PLAY = false;
+export const UNSCROLL_ON_PLAY = true;
 
 export const unscrollPlayUrl = (source = "website") =>
   `https://play.google.com/store/apps/details?id=${UNSCROLL_PACKAGE}&referrer=${encodeURIComponent(

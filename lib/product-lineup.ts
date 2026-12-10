@@ -55,8 +55,8 @@ export const MOBILE_APPS = [
     tagline: "Screen time & parental control",
     short: "App-wise time limits, website blocking in every browser, PIN or fingerprint lock, and a family mode where parents set the rules for their child's phone.",
     href: "/unscroll",
-    // null until the Play listing is live (also flip UNSCROLL_ON_PLAY in lib/unscroll-app.ts)
-    play: null,
+    // Play listing is live
+    play: "https://play.google.com/store/apps/details?id=com.aivexallp.unscroll&referrer=utm_source%3Dwebsite%26utm_medium%3Dhome",
   },
 ] as const;
 
