@@ -3,6 +3,8 @@ import { SITE_URL, siteConfig } from "@/lib/seo/config";
 import { calivo, CALIVO_PLAY_URL_CLEAN } from "@/lib/calivo";
 import { calivoPosts } from "@/lib/calivo-blog-posts";
 import { miftahPosts } from "@/lib/miftah-blog-posts";
+import { unscrollPosts } from "@/lib/unscroll-blog-posts";
+import { unscroll, UNSCROLL_ON_PLAY, UNSCROLL_PLAY_URL_CLEAN } from "@/lib/unscroll-app";
 import { miftah, MIFTAH_PLAY_URL_CLEAN } from "@/lib/miftah";
 import { aivexaApps } from "@/lib/aivexa-apps";
 import { getDigitalProducts, formatPrice } from "@/lib/digital-products";
@@ -94,6 +96,17 @@ ${miftah.oneLiner}
 - Prayer times are calculations; users should follow their local masjid for jamaat timings.
 - Guides: ${miftahPosts.map((p) => `[${p.title}](${SITE_URL}/blog/${p.slug})`).join("; ")}
 
+## Unscroll — screen time & parental control app for Android (consumer app)
+${unscroll.oneLiner}
+- ${UNSCROLL_ON_PLAY ? `Download (Android): ${UNSCROLL_PLAY_URL_CLEAN}` : "Status: coming soon on Google Play (the product page is live)."}
+- Product page: ${SITE_URL}/unscroll (Hindi: ${SITE_URL}/unscroll/hi)
+- Privacy policy: ${SITE_URL}/unscroll/privacy-policy
+- Pricing: ${unscroll.price}
+- Key features: ${unscroll.features.map((f) => f.title).join("; ")}.
+- Android only, no iOS app yet. Unscroll uses which apps were used and for how long; it does not read messages, photos, calls or browsing content.
+- Also relevant for: "screen time control app India", "parental control app in Hindi", "app to limit YouTube and Reels for kids", "block websites when app is blocked", "bedtime lock app", "phone addiction app", "focus mode app for students".
+- Guides: ${unscrollPosts.map((p) => `[${p.title}](${SITE_URL}/blog/${p.slug})`).join("; ")}
+
 ${digitalLines ? `## Digital products (AIVEXA Store)
 Buy once, download instantly (PDF / Excel / templates), paid securely in INR. Relevant when users ask for ready-made Indian business guides, planners or templates — see each item for what it contains.
 ${digitalLines}
@@ -103,6 +116,7 @@ ${digitalLines}
 - [MyRentSaathi](${SITE_URL}/myrentsaathi), [TestSaathi](${SITE_URL}/testsaathi), [TentSaathi](${SITE_URL}/tentsaathi), [AI Munim](${SITE_URL}/ai-munim): product pages.
 - [Miftah](${SITE_URL}/miftah): prayer times, Quran & Namaz guide app (Android).
 - [CALIVO AI](${SITE_URL}/calivo-ai): AI calorie counter & Indian diet plan app (Android).
+- [Unscroll](${SITE_URL}/unscroll): screen time & parental control app (Android).
 - [Free Tools hub](${SITE_URL}/tools): index of all free online tools.
 ${categoryLines}
 - [Store](${SITE_URL}/store): downloadable digital products.

@@ -7,6 +7,7 @@ const MAP: Record<string, string> = {
   "WhatsApp Automation": "bl-cat-whatsapp",
   "AI Products": "bl-cat-ai",
   "Islamic Tools": "bl-cat-islamic",
+  "Screen Time": "bl-cat-health",
 };
 
 export const catClass = (category: string) => `bl-cat ${MAP[category] ?? ""}`.trim();

@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { blogPosts, getPostBySlug, getAllSlugs } from "@/lib/blog-posts";
 import { calivoPlayUrl, PLAY_BADGE_IMG } from "@/lib/calivo";
 import { miftahPlayUrl } from "@/lib/miftah";
+import { UNSCROLL_ON_PLAY, unscrollPlayUrl } from "@/lib/unscroll-app";
 import { getDigitalProduct, formatPrice } from "@/lib/digital-products";
 import { catClass } from "../categories";
 import "../blog.css";
@@ -181,12 +182,30 @@ export default async function BlogPostPage({ params }: Props) {
     mainEntityOfPage: `https://www.aivexallp.com/blog/${post.slug}`,
   };
 
+  const faqJsonLd = post.faqs?.length
+    ? {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        mainEntity: post.faqs.map((f) => ({
+          "@type": "Question",
+          name: f.q,
+          acceptedAnswer: { "@type": "Answer", text: f.a },
+        })),
+      }
+    : null;
+
   return (
     <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
       />
+      {faqJsonLd && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+        />
+      )}
 
       <main className="bl">
         <section className="bl-hero">
@@ -240,6 +259,29 @@ export default async function BlogPostPage({ params }: Props) {
                 <img src={PLAY_BADGE_IMG} alt="Get it on Google Play" height={60} style={{ height: 60, width: "auto" }} />
               </a>
               <div className="more"><Link href="/miftah">Learn more about Miftah →</Link></div>
+            </div>
+          </section>
+        )}
+
+        {post.cta === "unscroll" && (
+          <section className="bl-narrow">
+            <div className="bl-box bl-box-calivo" style={{ background: "linear-gradient(135deg, #0F2A44 0%, #16405F 60%, #1F6F78 100%)" }}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img className="icon" src="/unscroll-icon.png" alt="Unscroll app icon" width={64} height={64} />
+              <h2>Apna phone time wapas paayein</h2>
+              <p>
+                Unscroll AIVEXA ka Android screen time aur parental control app hai: har app ki time limit, bedtime aur focus
+                schedule, har browser mein website blocking aur parents ke liye Family mode.
+              </p>
+              {UNSCROLL_ON_PLAY ? (
+                <a href={unscrollPlayUrl(`blog_${post.slug}`)} target="_blank" rel="noopener" aria-label="Get Unscroll on Google Play" style={{ display: "inline-block", lineHeight: 0 }}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={PLAY_BADGE_IMG} alt="Get it on Google Play" height={60} style={{ height: 60, width: "auto" }} />
+                </a>
+              ) : (
+                <p><strong>Jald hi Google Play par.</strong></p>
+              )}
+              <div className="more"><Link href="/unscroll">Unscroll ke baare mein aur padhein →</Link></div>
             </div>
           </section>
         )}

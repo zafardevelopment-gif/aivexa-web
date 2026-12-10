@@ -7,13 +7,16 @@ export interface BlogPost {
   readTime: string;
   content: string;
   /** Optional product CTA shown at the end of the article (e.g. CALIVO AI download box). */
-  cta?: "calivo" | "miftah";
+  cta?: "calivo" | "miftah" | "unscroll";
+  /** Optional FAQs — also emitted as FAQPage JSON-LD; keep identical to the visible FAQ text in content. */
+  faqs?: { q: string; a: string }[];
   /** Optional AIVEXA Store product slug — renders a product box at the end of the article. */
   storeSlug?: string;
 }
 
 import { calivoPosts } from "./calivo-blog-posts";
 import { miftahPosts } from "./miftah-blog-posts";
+import { unscrollPosts } from "./unscroll-blog-posts";
 import { storePosts } from "./store-blog-posts";
 
 export const blogPosts: BlogPost[] = [
@@ -1276,6 +1279,7 @@ If you are evaluating AI automation for your Indian business and want to underst
   },
   ...calivoPosts,
   ...miftahPosts,
+  ...unscrollPosts,
   ...storePosts,
 ];
 
