@@ -58,6 +58,15 @@ export const MOBILE_APPS = [
     // Play listing is live
     play: "https://play.google.com/store/apps/details?id=com.aivexallp.unscroll&referrer=utm_source%3Dwebsite%26utm_medium%3Dhome",
   },
+  {
+    slug: "dailypath",
+    name: "DailyPath",
+    icon: "/dailypath/dailypath-icon.svg",
+    tagline: "Offline puzzles & Math Quest",
+    short: "Offline daily puzzles and Class 3–10 Math Quest practice. No login, no ads, and all game progress stays on your device.",
+    href: "/dailypath",
+    play: null,
+  },
 ] as const;
 
 export const COMING_SOON: { slug: string; name: string; icon: string; tagline: string }[] = [

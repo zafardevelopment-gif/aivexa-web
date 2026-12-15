@@ -396,6 +396,26 @@ export const fallbackPages: Record<string, Page> = {
 <h3>Contact</h3>
 <div class="legal-highlight"><p>Questions about this policy can be sent to: <a href="mailto:info@aivexallp.com">info@aivexallp.com</a></p></div>`,
   },
+  "dailypath-privacy": {
+    slug: "dailypath-privacy",
+    title: "DailyPath — Privacy Policy",
+    subtitle: "Effective date: December 15, 2026",
+    content: `<p>AIVEXA LLP provides <a href="/dailypath">DailyPath</a>, an offline puzzle and maths-practice app. This policy applies to the DailyPath Android app.</p>
+<div class="legal-highlight"><p><strong>In short:</strong> No account, ads or remote analytics in this release. Your saved game data stays on your device unless you choose to share a result.</p></div>
+<h3>1. What stays on your device</h3>
+<p>DailyPath stores puzzle progress, scores, streaks, settings, a locally generated game identifier and Math Quest practice progress on your device. This lets the app remember your preferences and resume an unfinished game. DailyPath does not send this information to AIVEXA LLP.</p>
+<p>The app does not ask for your name, date of birth, phone number, location or payment details. This release does not include advertising, in-app purchases or remote analytics. AIVEXA LLP does not sell your app data.</p>
+<h3>2. Optional result sharing</h3>
+<p>If you select <strong>Share result</strong>, DailyPath opens the Android share sheet with your puzzle result as text. You choose the receiving app or person. DailyPath does not send it automatically; the destination you choose handles the text under its own privacy practices.</p>
+<h3>3. Children and Math Quest</h3>
+<p>DailyPath includes maths practice for Class 3&ndash;10. Selecting a class sets the difficulty; it is not an age check and does not require a profile. Children can use Math Quest without providing personal information to AIVEXA LLP. A parent or guardian can contact us with any privacy questions.</p>
+<h3>4. Retention and deletion</h3>
+<p>Game information stays in the app&rsquo;s local storage until you remove it. To remove it, open Android Settings, select DailyPath, and clear the app&rsquo;s storage, or uninstall the app. This deletes local progress and settings. It does not retract a result you already shared through another app.</p>
+<p>If you email us outside the app, we receive the information you choose to send. We use it to respond and retain it as needed to handle the request or meet legal obligations. To ask about deleting a support message, contact the address below. Please do not send sensitive information in support emails.</p>
+<h3>5. Contact and updates</h3>
+<div class="legal-highlight"><p>Publisher: <strong>AIVEXA LLP</strong>. For privacy questions, contact <a href="mailto:aivexallp@gmail.com">aivexallp@gmail.com</a>.</p></div>
+<p>When this policy changes, we update this page and its effective date. It describes the current Android release; features such as ads or remote analytics should not be added without updating the relevant disclosures.</p>`,
+  },
   "data-deletion": {
     slug: "data-deletion",
     title: "Data Deletion",

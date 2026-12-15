@@ -28,6 +28,7 @@ export default function Footer({ settings }: { settings: Settings }) {
             <Link href="/calivo-ai">CALIVO AI (Calorie App)</Link>
             <Link href="/miftah">Miftah (Prayer Times &amp; Quran App)</Link>
             <Link href="/unscroll">Unscroll (Screen Time &amp; Parental Control)</Link>
+            <Link href="/dailypath">DailyPath (Offline Puzzles &amp; Math Quest)</Link>
           </div>
         </div>
         <div>

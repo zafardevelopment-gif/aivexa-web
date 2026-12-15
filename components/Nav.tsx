@@ -3,8 +3,10 @@
 import Link from "next/link";
 import Image from "next/image";
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import { ChevronDown, ShoppingCart } from "lucide-react";
 import { useCart } from "@/lib/cart-context";
+import { isCartHidden } from "@/lib/cart-visibility";
 
 // Primary navigation — kept short so it fits on one line and reads professionally.
 // Home-page anchors (How it works, Why AIVEXA, Customers) live in the footer.
@@ -20,6 +22,7 @@ const mobileApps: { href: string; label: string; sub: string; badge?: string }[]
   { href: "/calivo-ai", label: "CALIVO AI", sub: "AI calorie counter & diet coach" },
   { href: "/miftah", label: "Miftah", sub: "Prayer times, Azan, Qibla & Quran" },
   { href: "/unscroll", label: "Unscroll", sub: "Screen time & parental control" },
+  { href: "/dailypath", label: "DailyPath", sub: "Offline puzzles & Math Quest", badge: "Soon" },
 ];
 
 export default function Nav({ siteName }: { siteName: string }) {
@@ -27,6 +30,7 @@ export default function Nav({ siteName }: { siteName: string }) {
   const [open, setOpen] = useState(false);
   const [appsOpen, setAppsOpen] = useState(false);
   const { count, openCart } = useCart();
+  const cartHidden = isCartHidden(usePathname());
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -104,11 +108,13 @@ export default function Nav({ siteName }: { siteName: string }) {
           </a>
         </div>
 
-        {/* Cart icon */}
-        <button className="nav-cart-btn" onClick={openCart} aria-label="Open cart">
-          <ShoppingCart size={20} strokeWidth={2} />
-          {count > 0 && <span className="nav-cart-badge">{count}</span>}
-        </button>
+        {/* Cart icon — hidden on app landing pages (see lib/cart-visibility.ts) */}
+        {!cartHidden && (
+          <button className="nav-cart-btn" onClick={openCart} aria-label="Open cart">
+            <ShoppingCart size={20} strokeWidth={2} />
+            {count > 0 && <span className="nav-cart-badge">{count}</span>}
+          </button>
+        )}
 
         <button
           className={`hamburger${open ? " active" : ""}`}

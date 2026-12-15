@@ -18,12 +18,23 @@ const LEGAL_SLUGS = new Set([
   "terms",
   "data-deletion",
   "miftah-privacy",
+  "dailypath-privacy",
 ]);
 
-function langEntries(base: string, langs: string[]): MetadataRoute.Sitemap {
+/**
+ * One entry per language for an app landing page, each listing its hreflang
+ * siblings. `hreflangs` overrides the hreflang code for a language (Unscroll
+ * targets India: en-IN / hi-IN) and adds x-default pointing at the base path.
+ */
+function langEntries(
+  base: string,
+  langs: string[],
+  hreflangs?: Record<string, string>
+): MetadataRoute.Sitemap {
   const href = (l: string) => `${BASE_URL}${l === "en" ? base : `${base}/${l}`}`;
   const languages: Record<string, string> = {};
-  for (const l of langs) languages[l] = href(l);
+  for (const l of langs) languages[hreflangs?.[l] ?? l] = href(l);
+  if (hreflangs) languages["x-default"] = `${BASE_URL}${base}`;
   return langs.map((l) => ({
     url: href(l),
     lastModified: new Date(),
@@ -48,11 +59,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // App landing pages in every language, each listing its hreflang siblings.
     ...langEntries("/calivo-ai", ["en", "hi", "ur", "ar"]),
     ...langEntries("/miftah", ["en", "hi", "ur", "bn", "ml", "ar", "id"]),
-    ...langEntries("/unscroll", ["en", "hi"]),
+    ...langEntries("/unscroll", ["en", "hi"], { en: "en-IN", hi: "hi-IN" }),
     { url: `${BASE_URL}/myrentsaathi`, lastModified: now, changeFrequency: "weekly", priority: 0.9 },
     { url: `${BASE_URL}/testsaathi`, lastModified: now, changeFrequency: "weekly", priority: 0.9 },
     { url: `${BASE_URL}/tentsaathi`, lastModified: now, changeFrequency: "weekly", priority: 0.9 },
     { url: `${BASE_URL}/ai-munim`, lastModified: now, changeFrequency: "weekly", priority: 0.9 },
+    { url: `${BASE_URL}/dailypath`, lastModified: now, changeFrequency: "weekly", priority: 0.85 },
     { url: `${BASE_URL}/calivo-ai/privacy-policy`, lastModified: now, changeFrequency: "yearly", priority: 0.3 },
     { url: `${BASE_URL}/unscroll/privacy-policy`, lastModified: now, changeFrequency: "yearly", priority: 0.3 },
   ];
